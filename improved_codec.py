@@ -52,6 +52,18 @@ class HardQuantizer(layers.Layer):
         return latent + tf.stop_gradient(rounded - latent)
 
 
+class NoiseQuantizer(layers.Layer):
+    def __init__(self, bits, **kwargs):
+        super().__init__(**kwargs)
+        self.bits = bits
+
+    def call(self, latent):
+        scale = tf.reduce_max(latent)
+        radius = 1.0 / (1 << (self.bits + 1))
+        noise = tf.random.uniform(tf.shape(latent), -radius, radius)
+        return latent + scale * noise
+
+
 def reconstruction_loss(original, reconstructed):
     mse = tf.reduce_mean(tf.square(original - reconstructed))
     quality_loss = 1.0 - tf.reduce_mean(tf.image.ssim(original, reconstructed, max_val=1.0))
@@ -71,7 +83,9 @@ def residual_block(tensor, channels, kernel):
     return layers.Activation("relu")(layers.Add()([x, skip]))
 
 
-def build_models(bits):
+def build_models(bits, quantization="ste", loss="combined"):
+    if quantization not in ("ste", "noise") or loss not in ("combined", "mse"):
+        raise ValueError("Unknown quantization or loss")
     image = keras.Input((IMAGE_SIZE, IMAGE_SIZE, 3))
     x = layers.Conv2D(128, 7, padding="same")(image)
     x = layers.BatchNormalization()(x)
@@ -94,6 +108,8 @@ def build_models(bits):
     decoded = layers.Conv2D(3, 3, activation="sigmoid", padding="same")(x)
     decoder = keras.Model(encoded, decoded, name="decoder")
 
-    autoencoder = keras.Model(image, decoder(HardQuantizer(bits)(encoder(image))))
-    autoencoder.compile(optimizer=keras.optimizers.Adam(1e-4), loss=reconstruction_loss)
+    quantizer = HardQuantizer(bits) if quantization == "ste" else NoiseQuantizer(bits)
+    autoencoder = keras.Model(image, decoder(quantizer(encoder(image))))
+    objective = reconstruction_loss if loss == "combined" else keras.losses.MeanSquaredError()
+    autoencoder.compile(optimizer=keras.optimizers.Adam(1e-4), loss=objective)
     return autoencoder, encoder, decoder

@@ -1,0 +1,5 @@
+variant,loss,quantization,bits,epochs,bpp,ssim
+control,mse,noise,2,20,0.38837890625,0.7604924560567655
+ssim_only,combined,noise,2,20,0.3938720703125,0.7718428198670104
+ste_only,mse,ste,2,20,0.380810546875,0.7567752976999764
+both,combined,ste,2,20,0.38759765625,0.7723213145580219
