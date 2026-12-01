@@ -3,5 +3,6 @@
 __pycache__/
 .pytest_cache/
 results/bitstreams/
+results/decoded/
 improved_codec_presentation.tex
 improved_codec_presentation.pdf

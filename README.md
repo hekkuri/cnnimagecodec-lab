@@ -80,9 +80,9 @@ JPEG -- декодированные изображения для алгори�
 
 Исходная CNN дообучается 20 эпох на всех изображениях из `train/`. Вместо MSE используется потеря `MSE + 0.1 × (1 − SSIM)`, а вместо шумовой имитации квантования — квантование в прямом проходе с приближённым градиентом STE. Архитектура и арифметический кодер сохранены.
 
-**Запуск из каталога проекта:** Windows с Python 3.10–3.12 — `install.bat`, затем `run.bat`; для переобучения — `retrain.bat`. Mac с установленным `uv` — `sh install.sh`, затем `.venv/bin/python test.py`; для переобучения сначала `.venv/bin/python train.py`. На Mac с Apple Silicon TensorFlow может использовать GPU через `tensorflow-metal`.
+**Запуск из каталога проекта:** Windows с Python 3.10–3.12 x64 — `run.bat` (сам создаёт окружение через `install.bat`); для переобучения готовых моделей — `retrain.bat` (20 эпох, результат в `models/improved/`). Mac с установленным `uv` — `sh install.sh`, затем `.venv/bin/python test.py`; для переобучения сначала `.venv/bin/python train.py`. На Mac с Apple Silicon TensorFlow может использовать GPU через `tensorflow-metal`.
 
-Тест сохраняет таблицу для 20 изображений при каждом `b=1…4` в `results/metrics.csv`, график SSIM/bpp в `results/rd-performance.png` и сравнение первых пяти изображений в `results/comparison.png`. Средние результаты:
+`run.bat` запускает `test.py`: он кодирует и декодирует изображения с готовыми моделями. Сжатые потоки пишутся в `results/bitstreams/improved_b{b}_{номер}.bin`, восстановленные изображения — в `results/decoded/improved_b{b}_{номер}.png`. Тест сохраняет таблицу для 20 изображений при каждом `b=1…4` в `results/metrics.csv`, график SSIM/bpp в `results/rd-performance.png` и сравнение первых пяти изображений в `results/comparison.png`. Средние результаты:
 
 | b | Базовый AE bpp / SSIM | Новый AE bpp / SSIM |
 |---:|---:|---:|

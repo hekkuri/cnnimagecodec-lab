@@ -121,6 +121,8 @@ def main():
     output_dir.mkdir(exist_ok=True)
     stream_dir = output_dir / "bitstreams"
     stream_dir.mkdir(exist_ok=True)
+    decoded_dir = output_dir / "decoded"
+    decoded_dir.mkdir(exist_ok=True)
     rows = []
     comparisons = []
     summary = {}
@@ -137,6 +139,8 @@ def main():
                                               stream_dir / f"baseline_b{bits}_{path.stem}.bin", False)
             new_bpp, new_image = codec_result(image, new_encoder, new_decoder, bits,
                                               stream_dir / f"improved_b{bits}_{path.stem}.bin", True)
+            Image.fromarray(np.rint(new_image * 255).astype(np.uint8), "RGB").save(
+                decoded_dir / f"improved_b{bits}_{path.stem}.png")
             jpeg_bpp, jpeg_image = jpeg_near_bpp(image, new_bpp)
             row = {
                 "bits": bits, "image": path.name,
