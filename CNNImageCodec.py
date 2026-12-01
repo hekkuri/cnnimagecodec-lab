@@ -19,7 +19,6 @@ from skimage.metrics import structural_similarity as ssim
 import numpy as np
 from RangeCoder import ArithmeticEncoder, ArithmeticDecoder
 from bj_delta import *
-from tensorflow.keras.callbacks import EarlyStopping
 
 # Restrict GPU memory use
 gpus = tensorflow.config.experimental.list_physical_devices('GPU')
@@ -241,9 +240,10 @@ def decode_symbol(dec, history):
     return symbol
 
 #Compresses input layer by multi-alphabet arithmetic coding using memoryless source model
-def EntropyEncoder (filename,enclayers,size_z,size_h,size_w):
+def EntropyEncoder (filename,enclayers,size_z,size_h,size_w,header=b''):
     initfreqs()
     with open(filename, "wb") as out:
+        out.write(header)
         enc = ArithmeticEncoder(16, out)
         # Инициализация истории последних MAX_ORDER символов (заполняем нулями)
         history = 0
@@ -258,10 +258,11 @@ def EntropyEncoder (filename,enclayers,size_z,size_h,size_w):
         enc.finish()
 
 #Decompresses input layer by multi-alphabet arithmetic coding using memoryless source model
-def EntropyDecoder (filename,size_z,size_h,size_w):
+def EntropyDecoder (filename,size_z,size_h,size_w,header_bytes=0):
     initfreqs()
     declayers = numpy.zeros((size_z, size_h, size_w), numpy.uint8, 'C')
     with open(filename, "rb") as inp:
+        inp.read(header_bytes)
         dec = ArithmeticDecoder(16, inp)
         history = 0
         for z in range(size_z):

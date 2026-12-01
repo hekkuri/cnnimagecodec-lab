@@ -1,0 +1,35 @@
+{
+  "1": {
+    "baseline_bpp": 0.18671875,
+    "baseline_ssim": 0.637989649049232,
+    "improved_bpp": 0.1888916015625,
+    "improved_ssim": 0.6883636062905847,
+    "jpeg_bpp": 0.4765625,
+    "jpeg_ssim": 0.5595204767839237
+  },
+  "2": {
+    "baseline_bpp": 0.38466796875,
+    "baseline_ssim": 0.7485510286069395,
+    "improved_bpp": 0.38759765625,
+    "improved_ssim": 0.7723212967655395,
+    "jpeg_bpp": 0.4765625,
+    "jpeg_ssim": 0.5595204767839237
+  },
+  "3": {
+    "baseline_bpp": 0.6241943359375,
+    "baseline_ssim": 0.783911970480726,
+    "improved_bpp": 0.6359619140625,
+    "improved_ssim": 0.8026029105492765,
+    "jpeg_bpp": 0.63583984375,
+    "jpeg_ssim": 0.7430999166365841
+  },
+  "4": {
+    "baseline_bpp": 0.8866455078125,
+    "baseline_ssim": 0.7919660356555143,
+    "improved_bpp": 0.8912841796875,
+    "improved_ssim": 0.8043256063015567,
+    "jpeg_bpp": 0.8909912109375,
+    "jpeg_ssim": 0.8407931823779924
+  },
+  "bd_rate_percent": -24.70636422529221
+}

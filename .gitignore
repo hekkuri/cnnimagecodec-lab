@@ -1,0 +1,7 @@
+.venv/
+.python-runtime/
+__pycache__/
+.pytest_cache/
+results/bitstreams/
+improved_codec_presentation.tex
+improved_codec_presentation.pdf
